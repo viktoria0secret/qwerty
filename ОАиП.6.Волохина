@@ -1,0 +1,180 @@
+﻿// See https://aka.ms/new-console-template for more information
+using System;
+using System.Collections.Generic;
+
+// Класс для товаров
+class Product
+{
+    public string Name { get; set; }
+    public decimal Price { get; set; }
+
+    public override string ToString()
+    {
+        return $"{Name} - {Price:C}";
+    }
+}
+
+// Класс для корзины
+class Cart
+{
+    private List<Product> products = new List<Product>();
+
+    public void AddProduct(Product product)
+    {
+        products.Add(product);
+    }
+
+    public void RemoveProduct(Product product)
+    {
+        products.Remove(product);
+    }
+
+    public void ShowCart()
+    {
+        if (products.Count == 0)
+        {
+            Console.WriteLine("Ваша корзина пуста.");
+            return;
+        }
+
+        Console.WriteLine("Товары в корзине:");
+        foreach (var product in products)
+        {
+            Console.WriteLine(product);
+        }
+    }
+
+    public decimal TotalCost()
+    {
+        decimal total = 0;
+        foreach (var product in products)
+        {
+            total += product.Price;
+        }
+        return total;
+    }
+}
+
+// Основной класс программы
+class Program
+{
+    private static Dictionary<string, string> users = new Dictionary<string, string>
+    {
+        { "user", "password" }, // Пользователь
+        { "admin", "admin123" } // Администратор
+    };
+
+    private static List<Product> catalog = new List<Product>
+    {
+        new Product { Name = "Книга 1", Price = 299.99m },
+        new Product { Name = "Книга 2", Price = 399.99m },
+        new Product { Name = "Книга 3", Price = 199.99m },
+        new Product { Name = "Книга 4", Price = 499.99m },
+        new Product { Name = "Книга 5", Price = 159.99m }
+    };
+
+    static void Main(string[] args)
+    {
+        Console.WriteLine("Добро пожаловать в книжный магазин!");
+        string username = Login();
+        if (username != null)
+        {
+            Console.WriteLine("Успешный вход.");
+            Cart cart = new Cart();
+
+            while (true)
+            {
+                ShowMenu();
+                int choice = int.Parse(Console.ReadLine());
+                switch (choice)
+                {
+                    case 1:
+                        ShowCatalog();
+                        break;
+                    case 2:
+                        AddToCart(cart);
+                        break;
+                    case 3:
+                        cart.ShowCart();
+                        break;
+                    case 4:
+                        ConfirmOrder(cart);
+                        break;
+                    case 5:
+                        return; // Выход из приложения
+                    default:
+                        Console.WriteLine("Неверный выбор.");
+                        break;
+                }
+            }
+        }
+    }
+
+    static string Login()
+    {
+        Console.Write("Введите имя пользователя: ");
+        string username = Console.ReadLine();
+        Console.Write("Введите пароль: ");
+        string password = Console.ReadLine();
+
+        if (users.ContainsKey(username) && users[username] == password)
+        {
+            return username;
+        }
+
+        Console.WriteLine("Ошибка входа. Неверное имя пользователя или пароль.");
+        return null;
+    }
+
+    static void ShowMenu()
+    {
+        Console.WriteLine("Выберите действие:");
+        Console.WriteLine("1 - Показать каталог товаров");
+        Console.WriteLine("2 - Добавить товар в корзину");
+        Console.WriteLine("3 - Просмотреть корзину");
+        Console.WriteLine("4 - Подтвердить заказ");
+        Console.WriteLine("5 - Выход");
+    }
+
+    static void ShowCatalog()
+    {
+        Console.WriteLine("Каталог товаров:");
+        foreach (var product in catalog)
+        {
+            Console.WriteLine(product);
+        }
+    }
+
+    static void AddToCart(Cart cart)
+    {
+        Console.WriteLine("Введите название товара (например, 'Книга 1'):");
+        string productName = Console.ReadLine();
+        Product product = catalog.Find(p => p.Name.Equals(productName, StringComparison.OrdinalIgnoreCase));
+
+        if (product != null)
+        {
+            cart.AddProduct(product);
+            Console.WriteLine($"Товар {productName} добавлен в корзину.");
+        }
+        else
+        {
+            Console.WriteLine("Товар не найден.");
+        }
+    }
+
+    static void ConfirmOrder(Cart cart)
+    {
+        if (cart.TotalCost() > 0)
+        {
+            string receiptNumber = Guid.NewGuid().ToString().Substring(0, 8);
+            Console.WriteLine($"Ваш чек: №{receiptNumber}, Общая стоимость: {cart.TotalCost():C}");
+        }
+        else
+        {
+            Console.WriteLine("Ваша корзина пуста, добавьте товары перед подтверждением заказа.");
+        }
+    }
+}
+
+
+

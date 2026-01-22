@@ -1,0 +1,127 @@
+﻿// See https://aka.ms/new-console-template for more information
+using System;
+
+// Класс "Адрес программиста"
+class Address
+{
+    public string City { get; set; }
+    public string Street { get; set; }
+    public string HouseNumber { get; set; }
+    public string ApartmentNumber { get; set; }
+    public string ZipCode { get; set; }
+    public string Country { get; set; }
+
+    public override string ToString()
+    {
+        return $"Адрес: {ApartmentNumber}, {HouseNumber}, {Street}, {City}, {ZipCode}, {Country}";
+    }
+}
+
+// Класс "Место работы программиста"
+class Workplace
+{
+    public string CompanyName { get; set; }
+    public string Position { get; set; }
+    public int ExperienceYears { get; set; }
+    public string OfficeLocation { get; set; }
+    public bool RemoteWork { get; set; }
+    public string TeamName { get; set; }
+
+    public override string ToString()
+    {
+        return $"Компания: {CompanyName}, Должность: {Position}, Опыт: {ExperienceYears} лет, " +
+               $"Локация офиса: {OfficeLocation}, Удаленная работа: {RemoteWork}, Команда: {TeamName}";
+    }
+}
+
+// Класс "Компьютер программиста"
+class Computer
+{
+    public string Brand { get; set; }
+    public string Model { get; set; }
+    public string Processor { get; set; }
+    public int RAM { get; set; } // В гигабайтах
+    public int Storage { get; set; } // В гигабайтах
+    public string OS { get; set; }
+
+    public override string ToString()
+    {
+        return $"Компьютер: {Brand} {Model}, Процессор: {Processor}, Оперативная память: {RAM} ГБ, " +
+               $"Хранилище: {Storage} ГБ, Операционная система: {OS}";
+    }
+}
+
+// Класс "Семья программиста"
+class Family
+{
+    public string SpouseName { get; set; }
+    public int ChildrenCount { get; set; }
+    public string PetType { get; set; }
+    public string ParentNames { get; set; }
+    public int FamilyMembersCount { get; set; }
+    public string FamilyTradition { get; set; }
+
+    public override string ToString()
+    {
+        return $"Семья: супруг(а) {SpouseName}, Кол-во детей: {ChildrenCount}, Тип домашних животных: {PetType}, " +
+               $"Имена родителей: {ParentNames}, Число членов семьи: {FamilyMembersCount}, Традиция семьи: {FamilyTradition}";
+    }
+}
+
+// Главное приложение
+class Program
+{
+    static void Main()
+    {
+        // Создаем объект адреса
+        Address address = new Address()
+        {
+            City = "Москва",
+            Street = "Ленина",
+            HouseNumber = "10",
+            ApartmentNumber = "34",
+            ZipCode = "101000",
+            Country = "Россия"
+        };
+
+        // Создаем объект места работы
+        Workplace workplace = new Workplace()
+        {
+            CompanyName = "Яндекс",
+            Position = "Программист",
+            ExperienceYears = 5,
+            OfficeLocation = "Москва",
+            RemoteWork = true,
+            TeamName = "Разработка"
+        };
+
+        // Создаем объект компьютера
+        Computer computer = new Computer()
+        {
+            Brand = "Dell",
+            Model = "XPS 13",
+            Processor = "Intel i7",
+            RAM = 16,
+            Storage = 512,
+            OS = "Windows 10"
+        };
+
+        // Создаем объект семьи
+        Family family = new Family()
+        {
+            SpouseName = "Анна",
+            ChildrenCount = 2,
+            PetType = "Собака",
+            ParentNames = "Николай и Мария",
+            FamilyMembersCount = 4,
+            FamilyTradition = "Совместные поездки"
+        };
+
+        // Выводим информацию
+        Console.WriteLine(address.ToString());
+        Console.WriteLine(workplace.ToString());
+        Console.WriteLine(computer.ToString());
+        Console.WriteLine(family.ToString());
+    }
+}
+
